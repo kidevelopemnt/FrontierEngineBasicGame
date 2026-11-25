@@ -15,6 +15,7 @@ import frontier.engine.scene.Scene;
 import org.game.ecs.PlayerCubeController;
 import org.game.ecs.SlidingBlock;
 import org.game.events.OnPlayerCollision;
+import org.joml.Vector2f;
 import org.joml.Vector3f;
 
 import java.io.IOException;
@@ -59,6 +60,7 @@ public class MainScene {
         // Camera
         scene.getCamera().getEntity().getTransform().position.set(0, 1f, groundLength / 2f - 1f);
         scene.getCamera().getEntity().getTransform().rotation.set(0, 180, 0);
+        // scene.getCamera().getEntity().addComponent(CameraController.class);
 
         // Ground
         Entity ground = new Entity("Ground", scene);
@@ -85,7 +87,8 @@ public class MainScene {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        playerCube.addComponent(PlayerCubeController.class);
+        PlayerCubeController playerController = playerCube.addComponent(PlayerCubeController.class);
+        playerController.setBounds(new Vector2f(-groundWidth/2, groundWidth/2));
 
         playerCube.getTransform().scale.set(0.25f, 0.25f, 0.25f);
         playerCube.getTransform().position.set(new Vector3f(0, 0.25f, groundLength*0.51f));
