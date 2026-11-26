@@ -13,6 +13,11 @@ public class Game implements IGame {
     public void initialize(Engine engine) {
         this.engine = engine;
 
+        engine.getPhysics().getCollisionLayers().addLayer("player");
+        engine.getPhysics().getCollisionLayers().addLayer("enemy");
+        engine.getPhysics().getCollisionLayers().setCollision("enemy", "world", true);
+        engine.getPhysics().getCollisionLayers().setCollision("player", "enemy", true);
+
         // TODO: Punish player for staying still
         // TODO: Better graphics! Materials/models/textures, as engine allows
 

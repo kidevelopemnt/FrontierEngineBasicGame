@@ -80,6 +80,7 @@ public class MainScene {
         // Player
         Entity playerCube = new Entity("Player", scene);
         BoxCollider playerCollider = playerCube.addComponent(BoxCollider.class);
+        playerCollider.setCollisionLayer("player");
         playerCollider.setTrigger(true);
         MeshRenderer playerRenderer = playerCube.addComponent(MeshRenderer.class);
         try {
@@ -117,6 +118,7 @@ public class MainScene {
     private void spawnBlock() {
         Entity block = new Entity("Block", scene);
         BoxCollider collider = block.addComponent(BoxCollider.class);
+        collider.setCollisionLayer("enemy");
         RigidBody rb = block.addComponent(RigidBody.class);
 
         MeshRenderer mr = block.addComponent(MeshRenderer.class);
