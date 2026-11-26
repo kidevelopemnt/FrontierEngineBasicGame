@@ -1,9 +1,7 @@
 package org.game.ecs;
 
 import frontier.engine.ecs.components.Component;
-import frontier.engine.events.Event;
-import frontier.engine.events.OnCollisionEntered;
-import frontier.engine.events.OnTriggerEntered;
+import frontier.engine.events.*;
 import frontier.engine.physics.CollisionResult;
 import org.game.events.OnPlayerCollision;
 import org.joml.Vector2f;
